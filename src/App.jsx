@@ -2,14 +2,14 @@ import { useState } from "react";
 import "./App.css";
 import TodoList from "./components/TodoList";
 import { useDispatch } from "react-redux";
-import { addTodoAction } from "./redux/store/Todo";
+import { addTodo } from "./redux/store/Todo";
 
 export default function App() {
   const [title, setTitle] = useState("");
   const dispatch = useDispatch();
   const addTodoHandler = (event) => {
     event.preventDefault();
-    dispatch(addTodoAction(title));
+    dispatch(addTodo({ id: crypto.randomUUID(), title, done: false }));
     setTitle("");
   };
 

@@ -1,6 +1,8 @@
-import { legacy_createStore } from "redux";
 import reducer from "./store/Todo";
+import { configureStore } from "@reduxjs/toolkit";
 
-const store = legacy_createStore(reducer);
+const store = configureStore({
+  reducer,
+});
 
 export default store;

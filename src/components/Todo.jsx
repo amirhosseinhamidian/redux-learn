@@ -1,16 +1,16 @@
 import React from "react";
 import { useDispatch } from "react-redux";
-import { doneTodoAction, removeTodoAction } from "../redux/store/Todo";
+import { doTodo, removeTodo } from "../redux/store/Todo";
 
 export default function Todo({ id, title, done }) {
   const dispatch = useDispatch();
 
   const removeHandler = () => {
-    dispatch(removeTodoAction(id));
+    dispatch(removeTodo({ id }));
   };
 
   const doneHandler = () => {
-    dispatch(doneTodoAction(id));
+    dispatch(doTodo({ id }));
   };
 
   return (
@@ -25,18 +25,3 @@ export default function Todo({ id, title, done }) {
     </div>
   );
 }
-
-// function mapStateToProps(state) {
-//   return {
-//     todos: state,
-//   };
-// }
-
-// function mapDispatchTooProps(dispatch) {
-//     return {
-//         removeTodo: dispatch(removeTodoAction()),
-//         doTodo: dispatch(doneTodoAction())
-//     }
-// }
-
-// export default connect(mapStateToProps, mapDispatchTooProps)(TodoList);
